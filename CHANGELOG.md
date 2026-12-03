@@ -1,6 +1,6 @@
 # changelog
 
-## 0.1.0 — sin publicar
+## 0.1.0
 
 - primera versión, extraída de `florlafuente/flor-site` (`src/estambre/` en la rama `cosido-completo`).
 - tokens en tres capas, componentes css, la flor y `<estambre-tema>`.
