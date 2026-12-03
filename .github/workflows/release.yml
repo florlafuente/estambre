@@ -17,6 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24  # trae npm 11, que hace falta para trusted publishing
+          registry-url: https://registry.npmjs.org  # como en el ejemplo oficial de trusted publishing
       - run: npm ci
       - run: npm test
       - uses: changesets/action@v2
