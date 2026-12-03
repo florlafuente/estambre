@@ -191,10 +191,8 @@ a.e-pildora, a.e-pildora:visited { color: var(--e-tinta); }
   background: none;
   border: 0;
   padding: 0;
-  margin-left: 8px;
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
-  text-transform: lowercase;
 }
 .e-tema:hover { background: var(--e-resaltador); color: var(--e-sobre-resaltador); }
