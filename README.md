@@ -6,7 +6,7 @@ el design system de [fl0ra.com.ar](https://fl0ra.com.ar): css vanilla, una flor 
 - sin frameworks, sin preprocesadores y sin dependencias. el navegador lee el css tal cual.
 - tema claro y oscuro con `light-dark()`, y alto contraste con `prefers-contrast: more`.
 
-la lámina con todos los componentes está en [`demo/index.html`](demo/index.html). se abre directo, sin servidor.
+la lámina con todos los componentes está en **[estambre.vercel.app](https://estambre.vercel.app)**. en el repo es [`demo/index.html`](demo/index.html), y se abre directo, sin servidor.
 
 ## instalación
 
