@@ -1,5 +1,11 @@
 # changelog
 
+## 0.2.0
+
+### Minor Changes
+
+- c57b55d: `.e-tema` ya no trae `margin-left` ni `text-transform: lowercase`: el espacio alrededor del botón y las mayúsculas los decide cada sitio.
+
 ## 0.1.0
 
 - primera versión, extraída de `florlafuente/flor-site` (`src/estambre/` en la rama `cosido-completo`).
