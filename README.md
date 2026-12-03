@@ -216,6 +216,10 @@ lista de definición en dos columnas.
 
 ver [tema](#tema).
 
+## versiones
+
+las versiones las maneja [changesets](https://github.com/changesets/changesets). si tocás `src/` o `index.css`, sumá un changeset en el mismo PR con `npx changeset`; si no, el chequeo del PR falla. cómo sigue: [.changeset/README.md](.changeset/README.md).
+
 ## decisiones
 
 - [0001 — qué va en estambre y qué va en el sitio](docs/adr/0001-frontera-estambre-sitio.md)

@@ -31,5 +31,8 @@
   ],
   "scripts": {
     "test": "node scripts/contraste.mjs"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.1.0"
   }
 }
