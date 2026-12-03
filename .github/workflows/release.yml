@@ -13,11 +13,12 @@ jobs:
       pull-requests: write  # el PR "version packages"
       id-token: write       # trusted publishing en npm, sin token
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24  # trae npm 11, que hace falta para trusted publishing
           registry-url: https://registry.npmjs.org  # como en el ejemplo oficial de trusted publishing
+          package-manager-cache: false  # sin caché en el job que publica
       - run: npm ci
       - run: npm test
       - uses: changesets/action@v2
