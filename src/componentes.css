@@ -1,0 +1,200 @@
+/* estambre — base y componentes. Solo css; usan roles de tokens.css.
+   Prefijo e- para no chocar con los estilos del sitio. */
+
+@import './tokens.css';
+
+/* ── base ── */
+.e-papel {
+  background-color: var(--e-fondo);
+  background-image:
+    linear-gradient(var(--e-papel-linea) 1px, transparent 1px),
+    linear-gradient(90deg, var(--e-papel-linea) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--e-tinta);
+  font: var(--e-texto) / 1.7 var(--e-fuente);
+}
+
+.e-papel a { color: var(--e-acento); text-underline-offset: 3px; }
+.e-papel a:visited { color: var(--e-visitado); }
+.e-papel a:hover { background: var(--e-resaltador); color: var(--e-sobre-resaltador); }
+.e-papel :focus-visible { outline: 2px solid var(--e-acento); outline-offset: 3px; }
+.e-papel ::selection { background: var(--e-resaltador); color: var(--e-sobre-resaltador); }
+
+/* ── tipografía ── */
+.e-display {
+  font-size: var(--e-texto-display);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  color: var(--e-display);
+}
+.e-titulo {
+  font-size: var(--e-texto-titulo);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: var(--e-display);
+}
+.e-meta { font-size: var(--e-texto-meta); color: var(--e-tinta-suave); }
+.e-lectura { font: var(--e-texto-lectura) / 1.75 var(--e-fuente-lectura); }
+.e-resaltado {
+  background: var(--e-resaltador);
+  color: var(--e-sobre-resaltador);
+  padding: 0 6px;
+  border-radius: var(--e-radio-chico);
+}
+.e-cita {
+  font: italic 22px / 1.6 var(--e-fuente-lectura);
+  border-left: 3px solid var(--e-acento);
+  padding-left: 18px;
+}
+
+/* ── la flor: la marca de estambre. Toma el color del texto. ── */
+.e-flor {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.12em;
+  background-color: currentColor;
+  mask: url('./flor.svg') center / contain no-repeat;
+  rotate: var(--e-flor-giro, 0deg);
+}
+.e-flor--chica { width: 0.75em; height: 0.75em; }
+.e-flor--grande { width: 1.5em; height: 1.5em; }
+
+/* ── tarjeta cosida: borde, costura punteada y alfiler ── */
+.e-tarjeta {
+  --e-alfiler: var(--e-alfiler-rosa);
+  position: relative;
+  display: block;
+  background: var(--e-superficie);
+  border: var(--e-borde);
+  border-radius: var(--e-radio);
+  padding: 12px;
+  box-shadow: var(--e-sombra);
+  color: var(--e-tinta);
+  text-decoration: none;
+}
+.e-tarjeta::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  translate: -50% 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--e-alfiler);
+  border: var(--e-borde);
+}
+.e-tarjeta__costura {
+  display: block;
+  border: var(--e-costura);
+  border-radius: 10px;
+  padding: 10px;
+}
+.e-tarjeta--lima { --e-alfiler: var(--e-alfiler-lima); }
+.e-tarjeta--lila { --e-alfiler: var(--e-alfiler-lila); }
+.e-tarjeta--celeste { --e-alfiler: var(--e-alfiler-celeste); }
+a.e-tarjeta, a.e-tarjeta:visited, a.e-tarjeta-imagen, a.e-tarjeta-imagen:visited { color: var(--e-tinta); }
+a.e-tarjeta:hover { background: var(--e-superficie); color: var(--e-tinta); }
+a.e-tarjeta-imagen:hover { background: var(--e-bloque-lila); color: var(--e-tinta); }
+@media (prefers-reduced-motion: no-preference) {
+  a.e-tarjeta { transition: translate 0.15s, box-shadow 0.15s; }
+  a.e-tarjeta:hover { translate: 2px 2px; box-shadow: 3px 3px 0 var(--e-linea); }
+}
+
+/* ── bloque: superficie pálida y plana ── */
+.e-bloque {
+  background: var(--e-bloque-lima);
+  border-radius: var(--e-radio-bloque);
+  padding: var(--e-espacio-3) 28px;
+}
+.e-bloque--lila { background: var(--e-bloque-lila); }
+.e-bloque--rosa { background: var(--e-bloque-rosa); }
+.e-bloque--celeste { background: var(--e-bloque-celeste); }
+
+/* ── etiqueta y píldora ── */
+.e-etiqueta {
+  display: inline-block;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--e-etiqueta-tinta);
+  background: var(--e-bloque-lila);
+  padding: 1px 8px;
+  border-radius: var(--e-radio-chico);
+}
+.e-etiqueta--lima { background: var(--e-bloque-lima); }
+.e-etiqueta--rosa { background: var(--e-bloque-rosa); }
+.e-etiqueta--celeste { background: var(--e-bloque-celeste); }
+
+.e-pildora {
+  display: inline-block;
+  font-size: var(--e-texto-meta);
+  color: var(--e-tinta);
+  text-decoration: none;
+  background: var(--e-superficie);
+  border: var(--e-borde);
+  border-radius: 999px;
+  padding: 3px 14px;
+}
+a.e-pildora, a.e-pildora:visited { color: var(--e-tinta); }
+.e-pildora[aria-current], a.e-pildora[aria-current]:visited { background: var(--e-alfiler-lila); color: var(--tono-delineador); }
+
+/* ── tarjeta con imagen: foto de fondo y rótulo encima ── */
+.e-tarjeta-imagen {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 280px;
+  border: var(--e-borde);
+  border-radius: var(--e-radio-grande);
+  overflow: hidden;
+  background: var(--e-bloque-lila);
+  color: var(--e-tinta);
+  text-decoration: none;
+}
+.e-tarjeta-imagen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.e-tarjeta-imagen__rotulo {
+  position: relative;
+  margin: 14px;
+  background: var(--e-fondo);
+  border-radius: 12px;
+  padding: 8px 14px;
+  line-height: 1.3;
+}
+
+/* ── bitácora: fecha — texto, separados por costuras ── */
+.e-bitacora { list-style: none; margin: 0; padding: 0; border-top: var(--e-costura); }
+.e-bitacora > li { padding: 10px 0; border-bottom: var(--e-costura); }
+
+/* ── ficha: lista de definición en dos columnas ── */
+.e-ficha {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 20px;
+  margin: 0;
+}
+.e-ficha dt { color: var(--e-tinta-suave); }
+.e-ficha dd { margin: 0; }
+
+/* ── botón de <estambre-tema>: parece un enlace ── */
+.e-tema {
+  font: inherit;
+  color: var(--e-acento);
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-left: 8px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  text-transform: lowercase;
+}
+.e-tema:hover { background: var(--e-resaltador); color: var(--e-sobre-resaltador); }

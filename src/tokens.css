@@ -1,0 +1,95 @@
+/* estambre — tokens en tres capas: tonos → roles → temas.
+   Los componentes y el sitio usan SOLO roles (--e-*); los tonos no salen de estambre. */
+
+/* ── 1. tonos: una muñeca de principios de los 2000 ── */
+:root {
+  --tono-platino: #fbf6ec;        /* pelo */
+  --tono-mecha-rosa: #f8b4c8;     /* mechas */
+  --tono-estencil-lila: #cdb8f0;  /* plantillas */
+  --tono-flor-celeste: #bbd3f5;   /* estampado */
+  --tono-caja-lima: #d4f2a6;      /* fondo de la caja */
+  --tono-fucsia: #c51678;         /* borde de la caja */
+  --tono-orquidea: #9a3a92;       /* labios */
+  --tono-jean: #2e3a78;           /* pantalón */
+  --tono-delineador: #241b33;     /* tinta */
+  --tono-noche-violeta: #1b1530;  /* modo oscuro */
+  --tono-lila-display: #8c74da;   /* esténcil, más cargado: solo texto grande */
+  --tono-blanco: #ffffff;
+
+  /* pálidos para bloques, claro / oscuro */
+  --tono-lima-palido: #eef8dd;    --tono-lima-noche: #24301f;
+  --tono-lila-palido: #eee6fb;    --tono-lila-noche: #2a2347;
+  --tono-rosa-palido: #fce6ee;    --tono-rosa-noche: #3a2236;
+  --tono-celeste-palido: #e3edfb; --tono-celeste-noche: #1f2a44;
+  --tono-gris-tinta: #5e5670;     --tono-gris-noche: #b9b0c8;
+  --tono-papel: #ece4f7;          --tono-papel-noche: #2a2346;
+}
+
+/* ── 2. roles: light-dark(claro, oscuro); el tema lo decide color-scheme ── */
+:root {
+  color-scheme: light dark;
+  --e-fondo: light-dark(var(--tono-platino), var(--tono-noche-violeta));
+  --e-papel-linea: light-dark(var(--tono-papel), var(--tono-papel-noche));
+  --e-superficie: light-dark(var(--tono-blanco), var(--tono-delineador));
+  --e-tinta: light-dark(var(--tono-delineador), var(--tono-platino));
+  --e-tinta-suave: light-dark(var(--tono-gris-tinta), var(--tono-gris-noche));
+  --e-linea: var(--e-tinta);
+  --e-acento: light-dark(var(--tono-fucsia), var(--tono-mecha-rosa));        /* enlaces, foco */
+  --e-visitado: light-dark(var(--tono-jean), var(--tono-estencil-lila));
+  --e-display: light-dark(var(--tono-lila-display), var(--tono-estencil-lila)); /* solo texto grande */
+  --e-resaltador: var(--tono-mecha-rosa);       /* siempre fondo, nunca texto */
+  --e-sobre-resaltador: var(--tono-delineador);
+  --e-etiqueta-tinta: light-dark(var(--tono-jean), var(--tono-flor-celeste));
+
+  --e-bloque-lima: light-dark(var(--tono-lima-palido), var(--tono-lima-noche));
+  --e-bloque-lila: light-dark(var(--tono-lila-palido), var(--tono-lila-noche));
+  --e-bloque-rosa: light-dark(var(--tono-rosa-palido), var(--tono-rosa-noche));
+  --e-bloque-celeste: light-dark(var(--tono-celeste-palido), var(--tono-celeste-noche));
+
+  /* los alfileres no cambian con el tema */
+  --e-alfiler-rosa: var(--tono-mecha-rosa);
+  --e-alfiler-lima: var(--tono-caja-lima);
+  --e-alfiler-lila: var(--tono-estencil-lila);
+  --e-alfiler-celeste: var(--tono-flor-celeste);
+
+  /* tipografía */
+  --e-fuente: "IBM Plex Mono", ui-monospace, monospace;
+  --e-fuente-lectura: "Literata", Georgia, serif;
+  --e-texto-meta: 13px;
+  --e-texto: 15px;
+  --e-texto-lectura: 18px;
+  --e-texto-titulo: clamp(36px, 9vw, 52px);
+  --e-texto-display: clamp(44px, 12vw, 104px);
+
+  /* forma */
+  --e-espacio-1: 8px;
+  --e-espacio-2: 16px;
+  --e-espacio-3: 24px;
+  --e-espacio-4: 40px;
+  --e-espacio-5: 72px;
+  --e-radio-chico: 6px;
+  --e-radio: 16px;
+  --e-radio-bloque: 20px;
+  --e-radio-grande: 24px;
+  --e-borde: 2px solid var(--e-linea);
+  --e-costura: 1.5px dashed var(--e-linea);
+  --e-sombra: 5px 5px 0 var(--e-linea);
+}
+
+/* ── 3. temas ── */
+:root[data-tema="claro"] { color-scheme: light; }
+:root[data-tema="oscuro"] { color-scheme: dark; }
+
+/* alto contraste: piso de legibilidad, no un tema lindo */
+@media (prefers-contrast: more) {
+  :root {
+    --e-fondo: light-dark(#ffffff, #000000);
+    --e-papel-linea: transparent;
+    --e-tinta: light-dark(#000000, #ffffff);
+    --e-tinta-suave: light-dark(#000000, #ffffff);
+    --e-acento: light-dark(#000000, #ffffff);
+    --e-visitado: light-dark(#000000, #ffffff);
+    --e-display: light-dark(#000000, #ffffff);
+    --e-etiqueta-tinta: light-dark(#000000, #ffffff);
+  }
+}

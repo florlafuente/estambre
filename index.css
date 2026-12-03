@@ -1,0 +1,2 @@
+/* estambre: tokens + componentes. componentes.css ya importa tokens.css. */
+@import './src/componentes.css';
