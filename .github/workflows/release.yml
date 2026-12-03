@@ -1,0 +1,27 @@
+name: release
+on:
+  push:
+    branches: [main]
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write       # commit de versión y tags
+      pull-requests: write  # el PR "version packages"
+      id-token: write       # trusted publishing en npm, sin token
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24  # trae npm 11, que hace falta para trusted publishing
+      - run: npm ci
+      - run: npm test
+      - uses: changesets/action@v2
+        with:
+          publish-script: npx changeset publish
+          create-github-releases: true
+          commit-message: "versión nueva"
+          pr-title: "versión nueva"
