@@ -5,17 +5,30 @@
   "type": "module",
   "license": "MIT",
   "author": "florencia lafuente",
-  "repository": "github:florlafuente/estambre",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/florlafuente/estambre.git"
+  },
   "homepage": "https://fl0ra.com.ar",
-  "keywords": ["css", "design-system", "web-components"],
-  "files": ["index.css", "src"],
+  "keywords": [
+    "css",
+    "design-system",
+    "web-components"
+  ],
+  "files": [
+    "index.css",
+    "src"
+  ],
   "exports": {
     ".": "./index.css",
     "./tokens.css": "./src/tokens.css",
     "./tema.js": "./src/tema.js",
     "./flor.svg": "./src/flor.svg"
   },
-  "sideEffects": ["*.css", "tema.js"],
+  "sideEffects": [
+    "*.css",
+    "tema.js"
+  ],
   "scripts": {
     "test": "node scripts/contraste.mjs"
   }
