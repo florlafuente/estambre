@@ -146,7 +146,7 @@ la flor toma el color del texto (`currentColor` con `mask`). es decorativa: si s
 
 ### `.e-tarjeta`
 
-tarjeta con borde, costura punteada, alfiler y sombra sólida. el alfiler es rosa por defecto; también hay `--lima`, `--lila` y `--celeste`.
+tarjeta con borde, alfiler y sombra sólida, con una esquina recta y apenas torcida (las pares para el otro lado). el alfiler es rosa por defecto; también hay `--lima`, `--lila` y `--celeste`. `__costura` queda como el relleno de adentro.
 
 ```html
 <a class="e-tarjeta e-tarjeta--lima" href="/proyecto">
@@ -156,7 +156,7 @@ tarjeta con borde, costura punteada, alfiler y sombra sólida. el alfiler es ros
 
 ### `.e-bloque`
 
-superficie pálida y plana. es lima por defecto; también hay `--lila`, `--rosa` y `--celeste`.
+superficie pálida con borde y sombra corta. es lima por defecto; también hay `--lila`, `--rosa` y `--celeste`.
 
 ```html
 <section class="e-bloque e-bloque--rosa">…</section>
@@ -164,7 +164,7 @@ superficie pálida y plana. es lima por defecto; también hay `--lila`, `--rosa`
 
 ### `.e-etiqueta`
 
-es lila por defecto; también hay `--rosa`, `--lima` y `--celeste`.
+píldora con borde. es lila por defecto; también hay `--rosa`, `--lima` y `--celeste`.
 
 ```html
 <span class="e-etiqueta e-etiqueta--celeste">en curso</span>
@@ -200,6 +200,14 @@ lista de fecha y texto, separados por costuras.
 <ul class="e-bitacora">
   <li><span class="e-meta">2026-12-03</span> — algo que pasó</li>
 </ul>
+```
+
+### `.e-nota`
+
+nota con cinta washi, torcida. es lo único ruidoso de la página: una por página.
+
+```html
+<aside class="e-nota">ahora: tejiendo un sweater multicolor.</aside>
 ```
 
 ### `.e-ficha`
