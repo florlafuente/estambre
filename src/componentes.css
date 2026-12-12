@@ -12,9 +12,9 @@
   font: var(--e-texto) / 1.7 var(--e-fuente);
 }
 
-.e-papel a { color: var(--e-acento); text-underline-offset: 3px; }
+.e-papel a { color: var(--e-acento); text-decoration-style: wavy; text-underline-offset: 3px; }
 .e-papel a:visited { color: var(--e-visitado); }
-.e-papel a:hover { background: var(--e-resaltador); color: var(--e-sobre-resaltador); text-decoration-style: wavy; }
+.e-papel a:hover { background: var(--e-resaltador); color: var(--e-sobre-resaltador); }
 .e-papel :focus-visible { outline: 2px solid var(--e-acento); outline-offset: 3px; }
 .e-papel ::selection { background: var(--e-resaltador); color: var(--e-sobre-resaltador); }
 
@@ -216,7 +216,7 @@ a.e-pildora, a.e-pildora:visited { color: var(--e-tinta); }
   background: none;
   border: 0;
   padding: 0;
-  text-decoration: underline;
+  text-decoration: underline wavy;
   text-underline-offset: 3px;
   cursor: pointer;
 }
