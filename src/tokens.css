@@ -71,9 +71,9 @@
   --e-radio: 16px;
   --e-radio-bloque: 20px;
   --e-radio-grande: 24px;
-  --e-borde: 2px solid var(--e-linea);
-  --e-costura: 1.5px dashed var(--e-linea);
-  --e-sombra: 5px 5px 0 var(--e-linea);
+  --e-borde: 2.5px solid var(--e-linea);
+  --e-costura: 2px dashed var(--e-papel-linea);
+  --e-sombra: 6px 6px 0 var(--e-linea);
 }
 
 /* ── 3. temas ── */
@@ -91,5 +91,7 @@
     --e-visitado: light-dark(#000000, #ffffff);
     --e-display: light-dark(#000000, #ffffff);
     --e-etiqueta-tinta: light-dark(#000000, #ffffff);
+    /* el papel es transparente acá: la costura vuelve a la tinta */
+    --e-costura: 2px dashed var(--e-linea);
   }
 }

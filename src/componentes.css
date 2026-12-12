@@ -6,17 +6,15 @@
 /* ── base ── */
 .e-papel {
   background-color: var(--e-fondo);
-  background-image:
-    linear-gradient(var(--e-papel-linea) 1px, transparent 1px),
-    linear-gradient(90deg, var(--e-papel-linea) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background-image: radial-gradient(var(--e-papel-linea) 1.6px, transparent 1.8px);
+  background-size: 22px 22px;
   color: var(--e-tinta);
   font: var(--e-texto) / 1.7 var(--e-fuente);
 }
 
 .e-papel a { color: var(--e-acento); text-underline-offset: 3px; }
 .e-papel a:visited { color: var(--e-visitado); }
-.e-papel a:hover { background: var(--e-resaltador); color: var(--e-sobre-resaltador); }
+.e-papel a:hover { background: var(--e-resaltador); color: var(--e-sobre-resaltador); text-decoration-style: wavy; }
 .e-papel :focus-visible { outline: 2px solid var(--e-acento); outline-offset: 3px; }
 .e-papel ::selection { background: var(--e-resaltador); color: var(--e-sobre-resaltador); }
 
@@ -62,16 +60,17 @@
 .e-flor--chica { width: 0.75em; height: 0.75em; }
 .e-flor--grande { width: 1.5em; height: 1.5em; }
 
-/* ── tarjeta cosida: borde, costura punteada y alfiler ── */
+/* ── tarjeta cosida: borde, alfiler, una esquina recta y un poco torcida ── */
 .e-tarjeta {
   --e-alfiler: var(--e-alfiler-rosa);
   position: relative;
   display: block;
   background: var(--e-superficie);
   border: var(--e-borde);
-  border-radius: var(--e-radio);
+  border-radius: var(--e-radio) var(--e-radio) var(--e-radio) 4px;
   padding: 12px;
   box-shadow: var(--e-sombra);
+  rotate: -1deg;
   color: var(--e-tinta);
   text-decoration: none;
 }
@@ -87,12 +86,8 @@
   background: var(--e-alfiler);
   border: var(--e-borde);
 }
-.e-tarjeta__costura {
-  display: block;
-  border: var(--e-costura);
-  border-radius: 10px;
-  padding: 10px;
-}
+.e-tarjeta:nth-child(even) { rotate: 0.9deg; }
+.e-tarjeta__costura { display: block; padding: 6px; }
 .e-tarjeta--lima { --e-alfiler: var(--e-alfiler-lima); }
 .e-tarjeta--lila { --e-alfiler: var(--e-alfiler-lila); }
 .e-tarjeta--celeste { --e-alfiler: var(--e-alfiler-celeste); }
@@ -101,13 +96,15 @@ a.e-tarjeta:hover { background: var(--e-superficie); color: var(--e-tinta); }
 a.e-tarjeta-imagen:hover { background: var(--e-bloque-lila); color: var(--e-tinta); }
 @media (prefers-reduced-motion: no-preference) {
   a.e-tarjeta { transition: translate 0.15s, box-shadow 0.15s; }
-  a.e-tarjeta:hover { translate: 2px 2px; box-shadow: 3px 3px 0 var(--e-linea); }
+  a.e-tarjeta:hover { translate: 3px 3px; box-shadow: 3px 3px 0 var(--e-linea); }
 }
 
-/* ── bloque: superficie pálida y plana ── */
+/* ── bloque: superficie pálida con borde y sombra corta ── */
 .e-bloque {
   background: var(--e-bloque-lima);
-  border-radius: var(--e-radio-bloque);
+  border: var(--e-borde);
+  box-shadow: 4px 4px 0 var(--e-linea);
+  border-radius: var(--e-radio-bloque) var(--e-radio-bloque) var(--e-radio-bloque) var(--e-radio-chico);
   padding: var(--e-espacio-3) 28px;
 }
 .e-bloque--lila { background: var(--e-bloque-lila); }
@@ -121,8 +118,10 @@ a.e-tarjeta-imagen:hover { background: var(--e-bloque-lila); color: var(--e-tint
   line-height: 1.6;
   color: var(--e-etiqueta-tinta);
   background: var(--e-bloque-lila);
-  padding: 1px 8px;
-  border-radius: var(--e-radio-chico);
+  border: 2px solid var(--e-linea);
+  border-radius: 999px;
+  padding: 0 10px;
+  font-weight: 600;
 }
 .e-etiqueta--lima { background: var(--e-bloque-lima); }
 .e-etiqueta--rosa { background: var(--e-bloque-rosa); }
@@ -148,7 +147,8 @@ a.e-pildora, a.e-pildora:visited { color: var(--e-tinta); }
   align-items: flex-end;
   min-height: 280px;
   border: var(--e-borde);
-  border-radius: var(--e-radio-grande);
+  border-radius: var(--e-radio-grande) var(--e-radio-grande) var(--e-radio-grande) var(--e-radio-chico);
+  box-shadow: var(--e-sombra);
   overflow: hidden;
   background: var(--e-bloque-lila);
   color: var(--e-tinta);
@@ -171,8 +171,33 @@ a.e-pildora, a.e-pildora:visited { color: var(--e-tinta); }
 }
 
 /* ── bitácora: fecha — texto, separados por costuras ── */
-.e-bitacora { list-style: none; margin: 0; padding: 0; border-top: var(--e-costura); }
-.e-bitacora > li { padding: 10px 0; border-bottom: var(--e-costura); }
+.e-bitacora { list-style: none; margin: 0; padding: 0; }
+.e-bitacora > li { padding: 10px 0; }
+.e-bitacora > li + li { border-top: var(--e-costura); }
+
+/* ── nota: la única cosa ruidosa de la página, con cinta washi ── */
+.e-nota {
+  position: relative;
+  background: var(--e-bloque-rosa);
+  border: var(--e-borde);
+  border-radius: var(--e-radio-chico) var(--e-radio-chico) 22px var(--e-radio-chico);
+  box-shadow: var(--e-sombra);
+  padding: 24px 22px 18px;
+  rotate: -0.8deg;
+}
+.e-nota::before {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  width: 96px;
+  height: 28px;
+  margin-left: -48px;
+  background: repeating-linear-gradient(135deg, var(--e-alfiler-rosa) 0 8px, var(--e-bloque-rosa) 8px 16px);
+  border: 2px solid var(--e-linea);
+  border-radius: 4px;
+  rotate: 2.5deg;
+}
 
 /* ── ficha: lista de definición en dos columnas ── */
 .e-ficha {
