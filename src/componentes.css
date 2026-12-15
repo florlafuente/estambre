@@ -61,6 +61,38 @@
 .e-flor--grande { width: 1.5em; height: 1.5em; }
 .e-flor--punto-cruz { mask-image: url('./flor-punto-cruz.svg'); }
 
+/* ── bloques de quilt tradicionales, de un color: toman el del texto, como la flor ── */
+.e-quilt {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.12em;
+  background-color: currentColor;
+  mask: url('./motivos/ohio.svg') center / contain no-repeat;
+}
+.e-quilt--gansos { mask-image: url('./motivos/gansos.svg'); }
+.e-quilt--churn-dash { mask-image: url('./motivos/churn-dash.svg'); }
+.e-quilt--ohio { mask-image: url('./motivos/ohio.svg'); }
+
+/* ── rótulo: mayúsculas con aire, en el hilo de la pieza o en el acento ── */
+.e-rotulo {
+  font: 600 13px / 20px var(--e-fuente);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--e-det, var(--e-acento));
+}
+.e-rotulo--chico { font-size: var(--e-texto-meta); line-height: 18px; letter-spacing: 0.07em; }
+
+/* ── enlace externo: la flecha la pone el css, y los lectores de pantalla no la leen ── */
+.e-externo::after { content: ' ↗'; content: ' ↗' / ''; }
+
+/* ── noche: una sección siempre oscura (un pie, una banda), con los mismos roles ── */
+.e-noche {
+  color-scheme: dark;
+  background-color: var(--e-fondo);
+  color: var(--e-tinta);
+}
+
 /* ── colores de superficie: cada pieza toma una superficie y su hilo ── */
 .e-tarjeta, .e-bloque, .e-etiqueta { --e-sup: var(--e-superficie-rosa); --e-det: var(--e-detalle-rosa); }
 .e-bloque { --e-sup: var(--e-superficie-lima); --e-det: var(--e-detalle-lima); }
@@ -158,6 +190,20 @@ a.e-pildora, a.e-pildora:visited { color: var(--e-tinta); }
 .e-tarjeta-imagen__rotulo .e-meta { display: block; text-transform: none; letter-spacing: 0; font-weight: 400; font-family: var(--e-fuente); }
 a.e-tarjeta-imagen, a.e-tarjeta-imagen:visited, a.e-tarjeta-imagen:hover { background: var(--e-superficie-lila); color: var(--e-tinta); }
 a.e-tarjeta-imagen:hover { border-color: var(--e-detalle-lila); }
+
+/* ── retrato: una foto enmarcada en lila, con ficha arriba y epígrafe abajo. Sin enlace. ── */
+.e-retrato {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 12px;
+  background: var(--e-superficie-lila);
+  border: var(--e-borde);
+  font: var(--e-texto-meta) / 18px var(--e-fuente);
+}
+.e-retrato img { display: block; width: 100%; height: auto; object-fit: cover; }
+.e-retrato__ficha { letter-spacing: 0.06em; text-transform: uppercase; color: var(--e-tinta-suave); }
 
 /* ── nota: lo único ruidoso de la página, con una cinta washi de píxeles ── */
 .e-nota {
