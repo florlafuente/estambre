@@ -15,8 +15,8 @@ estambre es el design system de fl0ra.com.ar. la idea es que algún día sea un 
 
 ### estambre (`src/estambre/`)
 
-- **tokens** en tres capas: tonos con nombre → roles → temas (claro, oscuro, alto contraste). escala tipográfica, espaciado, radios, bordes (2 px y costura punteada), sombra sólida, fondo de papel cuadriculado.
-- **componentes css**, sin js: tarjeta cosida (con alfiler), bloque, etiqueta, píldora, tarjeta con imagen, bitácora, ficha, resaltado, cita.
+- **tokens** en tres capas: tonos con nombre → roles → temas (claro, oscuro, alto contraste). escala tipográfica, espaciado y borde de línea suave (desde la 0.4, sin radios, sombras ni cuadriculado).
+- **componentes css**, sin js: tarjeta con motivo de quilt, bloque, etiqueta, píldora, tarjeta con imagen, bitácora, ficha, resaltado, cita.
 - **la flor**: la marca del sistema. un svg propio que toma el color del texto, en tres tamaños, decorativa por defecto.
 - **web components, solo donde hay comportamiento**: hoy uno, `<estambre-tema>`, el switcher claro/oscuro.
 
@@ -40,3 +40,7 @@ estambre es el design system de fl0ra.com.ar. la idea es que algún día sea un 
 - dentro de `src/estambre/` no puede aparecer ni una palabra del contenido del sitio.
 - los estilos del sitio (`src/styles/global.css`) usan roles y clases de estambre, nunca tonos.
 - pendiente: control de contraste en ci para los pares de roles.
+
+## nota de la 0.4
+
+la flor de píxeles, los motivos de quilt (`motivos/`) y el punto cruz entran a estambre: son la marca, no composiciones de una página.
