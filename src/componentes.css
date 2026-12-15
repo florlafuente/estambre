@@ -111,18 +111,14 @@ a.e-tarjeta:hover { background: var(--e-sup); color: var(--e-tinta); border-colo
   color: var(--e-det);
   border: var(--e-borde);
   padding: 4px 11px;
-  font-size: var(--e-texto-meta);
-  line-height: 20px;
-  font-weight: 600;
+  font: 600 var(--e-texto-meta) / 20px var(--e-fuente);
 }
 
 .e-pildora {
   display: inline-block;
   border: var(--e-borde);
   padding: 5px 13px;
-  font-size: 13px;
-  line-height: 21px;
-  font-weight: 600;
+  font: 600 13px / 21px var(--e-fuente);
   color: var(--e-tinta);
   text-decoration: none;
 }
