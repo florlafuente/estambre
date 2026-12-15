@@ -6,7 +6,7 @@ el design system de [fl0ra.com.ar](https://fl0ra.com.ar): css vanilla, una flor 
 - sin frameworks, sin preprocesadores y sin dependencias. el navegador lee el css tal cual.
 - tema claro y oscuro con `light-dark()`, y alto contraste con `prefers-contrast: more`.
 
-la lámina con todos los componentes está en **[estambre.vercel.app](https://estambre.vercel.app)**. en el repo es [`demo/index.html`](demo/index.html), y se abre directo, sin servidor.
+el storybook con todos los componentes está en **[estambre.vercel.app](https://estambre.vercel.app)** (`npm run storybook` para correrlo local).
 
 ## instalación
 
@@ -64,7 +64,7 @@ literata 500 es para display, títulos, tarjetas y citas.
 
 ### tema
 
-el tema sigue al sistema. para forzar uno, poné `data-tema="claro"` o `data-tema="oscuro"` en `<html>`.
+el tema sigue al sistema. para forzar uno, poné `data-tema="claro"` o `data-tema="oscuro"` en `<html>`, o en cualquier elemento para cambiar el tema solo en esa parte.
 
 `<estambre-tema>` dibuja un botón que alterna entre los dos y guarda la elección en `localStorage`. sin js, el elemento queda vacío y manda la preferencia del sistema.
 
