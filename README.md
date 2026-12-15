@@ -40,7 +40,7 @@ los componentes van dentro de un contenedor `.e-papel`, que pone el fondo, la ti
 | `@florlafuente/estambre/tokens.css` | solo los tokens, para armar componentes propios |
 | `@florlafuente/estambre/tema.js` | el switcher `<estambre-tema>` |
 | `@florlafuente/estambre/flor.svg` | la flor de píxeles suelta (también `flor-punto-cruz.svg`) |
-| `@florlafuente/estambre/motivos/*.svg` | los motivos de quilt en color: `estrella`, `triangulos`, `hexagonos` |
+| `@florlafuente/estambre/motivos/*.svg` | los motivos de quilt: en color `estrella`, `triangulos` y `hexagonos`; de un color (para `mask`) `ohio`, `gansos` y `churn-dash` |
 
 ### fuentes
 
@@ -213,6 +213,50 @@ cajas con su nombre arriba, que sale del `aria-label`, y el dato en acento.
 <dl class="e-ficha" aria-label="ficha">
   <dt>tipografía</dt><dd>ibm plex mono</dd>
 </dl>
+```
+
+### `.e-quilt`
+
+bloques de quilt tradicionales de un color, que toman el del texto como la flor: `--ohio` (ohio star, el de por defecto), `--gansos` (flying geese) y `--churn-dash`. son decorativos.
+
+```html
+<span class="e-quilt e-quilt--gansos" aria-hidden="true"></span>
+```
+
+### `.e-rotulo`
+
+mayúsculas con aire para nombrar una sección o una pieza. va en el hilo de la pieza donde esté (`--e-det`) y, si no, en el acento. `--chico` lo baja a 12px.
+
+```html
+<p class="e-rotulo">enlaces</p>
+```
+
+### `.e-retrato`
+
+una foto enmarcada en lila, con ficha arriba y epígrafe abajo. es la versión sin enlace de `.e-tarjeta-imagen`.
+
+```html
+<figure class="e-retrato">
+  <span class="e-retrato__ficha">archivo personal</span>
+  <img src="foto.jpg" alt="…">
+  <figcaption>hexágonos de tela rosa</figcaption>
+</figure>
+```
+
+### `.e-externo`
+
+pone la flecha ↗ después de un enlace a otro sitio. los lectores de pantalla no la leen.
+
+```html
+<a href="https://…" class="e-externo">newsletter</a>
+```
+
+### `.e-noche`
+
+una sección siempre oscura, como un pie: cambia `color-scheme` y usa los mismos roles. en el tema oscuro, sumale un borde para separarla.
+
+```html
+<footer class="e-noche">…</footer>
 ```
 
 ### punto cruz
