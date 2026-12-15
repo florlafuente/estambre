@@ -1,6 +1,6 @@
 {
   "name": "@florlafuente/estambre",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "design system cosido: css vanilla, una flor y un web component",
   "type": "module",
   "license": "MIT",
