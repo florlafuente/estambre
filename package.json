@@ -34,9 +34,14 @@
     "tema.js"
   ],
   "scripts": {
-    "test": "node scripts/contraste.mjs"
+    "test": "node scripts/contraste.mjs",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.1.0"
+    "@changesets/cli": "^3.1.0",
+    "@storybook/html-vite": "^11.0.6",
+    "storybook": "^11.0.6",
+    "vite": "^8.4.4"
   }
 }

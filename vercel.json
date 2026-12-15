@@ -1,4 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "redirects": [{ "source": "/", "destination": "/demo/", "permanent": false }]
+  "buildCommand": "npm run build-storybook",
+  "redirects": [
+    { "source": "/", "destination": "/storybook/", "permanent": false },
+    { "source": "/demo/:path*", "destination": "/storybook/", "permanent": false }
+  ]
 }

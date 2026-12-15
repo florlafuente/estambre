@@ -26,9 +26,10 @@
   --tono-pizarra: #375377;        --tono-cielo: #bed8fb;
 }
 
-/* ── 2. roles: light-dark(claro, oscuro); el tema lo decide color-scheme ── */
-:root {
-  color-scheme: light dark;
+/* ── 2. roles: light-dark(claro, oscuro); el tema lo decide color-scheme ──
+   light-dark() se resuelve donde se declara el rol, no donde se usa: por eso los roles
+   se vuelven a declarar en cada elemento que cambia de tema, no solo en :root. */
+:root, [data-tema], .e-noche {
   --e-fondo: light-dark(var(--tono-platino), var(--tono-delineador));
   --e-tinta: light-dark(var(--tono-delineador), var(--tono-platino));
   --e-tinta-suave: light-dark(var(--tono-humo), var(--tono-humo-noche));
@@ -67,12 +68,13 @@
 }
 
 /* ── 3. temas ── */
-:root[data-tema="claro"] { color-scheme: light; }
-:root[data-tema="oscuro"] { color-scheme: dark; }
+:root { color-scheme: light dark; }
+[data-tema="claro"] { color-scheme: light; }
+[data-tema="oscuro"] { color-scheme: dark; }
 
 /* alto contraste: piso de legibilidad, no un tema lindo */
 @media (prefers-contrast: more) {
-  :root {
+  :root, [data-tema], .e-noche {
     --e-fondo: light-dark(#ffffff, #000000);
     --e-tinta: light-dark(#000000, #ffffff);
     --e-tinta-suave: light-dark(#000000, #ffffff);
