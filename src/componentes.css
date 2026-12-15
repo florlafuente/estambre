@@ -35,7 +35,10 @@
 }
 .e-lectura { font: var(--e-texto-lectura) / 1.55 var(--e-fuente-lectura); }
 .e-resaltado {
-  background: var(--e-resaltador);
+  /* empieza un poco más abajo: en títulos de varias líneas no tapa las bajadas de la línea de arriba */
+  background: linear-gradient(transparent 0.22em, var(--e-resaltador) 0.22em);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   color: var(--e-sobre-resaltador);
   padding: 0 5px;
 }
