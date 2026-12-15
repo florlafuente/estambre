@@ -42,8 +42,8 @@ function contraste(a, b) {
   return (claro + 0.05) / (oscuro + 0.05);
 }
 
-const superficies = ['--e-fondo', '--e-superficie', '--e-bloque-lima', '--e-bloque-lila', '--e-bloque-rosa', '--e-bloque-celeste'];
-const bloques = superficies.slice(2);
+const colores = ['rosa', 'lila', 'lima', 'celeste'];
+const superficies = ['--e-fondo', ...colores.map((c) => `--e-superficie-${c}`)];
 
 // [texto, fondos, mínimo]
 const pares = [
@@ -51,10 +51,9 @@ const pares = [
   ['--e-tinta-suave', superficies, 4.5],
   ['--e-acento', superficies, 4.5],
   ['--e-visitado', superficies, 4.5],
-  ['--e-etiqueta-tinta', bloques, 4.5],
   ['--e-sobre-resaltador', ['--e-resaltador'], 4.5],
-  ['--tono-delineador', ['--e-alfiler-lila'], 4.5], // .e-pildora[aria-current]
-  ['--e-display', superficies, 3], // solo texto grande
+  // cada hilo sobre su superficie: etiquetas, enlaces de bloque, cita
+  ...colores.map((c) => [`--e-detalle-${c}`, [`--e-superficie-${c}`], 4.5]),
 ];
 
 let fallas = 0;

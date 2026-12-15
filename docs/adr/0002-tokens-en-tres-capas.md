@@ -11,7 +11,7 @@ estambre necesita tema claro, tema oscuro y alto contraste, y quien lo usa tiene
 
 **tres capas, y cada una solo habla con la de abajo:**
 
-1. **tonos** (`--tono-*`): los colores de la muñeca, con nombre propio (platino, mecha-rosa, jean…). son privados: no salen de `tokens.css`.
+1. **tonos** (`--tono-*`): los colores con nombre propio (platino, frambuesa, cardo…). en la 0.4 la paleta pasó de la muñeca a la del quilt. son privados: no salen de `tokens.css`.
 2. **roles** (`--e-*`): qué hace cada color (fondo, tinta, acento, display, resaltador…). son la api pública. cada rol de color es un `light-dark(tono-claro, tono-oscuro)`.
 3. **temas**: los decide `color-scheme`. `:root` declara `light dark` y sigue al sistema; `[data-tema="claro"|"oscuro"]` lo fuerza; `@media (prefers-contrast: more)` pisa los roles con negro y blanco.
 
@@ -19,7 +19,7 @@ estambre necesita tema claro, tema oscuro y alto contraste, y quien lo usa tiene
 
 **dos roles tienen restricciones:**
 
-- `--e-display` (lila) es solo para texto grande, porque en claro da 3,47:1.
+- desde la 0.4 no hay `--e-display`: lo grande va en literata y en tinta.
 - `--e-resaltador` es siempre fondo, nunca texto. el texto encima usa `--e-sobre-resaltador`.
 
 **el contraste se chequea en ci**: `scripts/contraste.mjs` resuelve los roles en claro y en oscuro y falla si algún par texto/fondo no llega a AA.
@@ -34,5 +34,5 @@ estambre necesita tema claro, tema oscuro y alto contraste, y quien lo usa tiene
 
 - hace falta un navegador con `light-dark()` (baseline desde mayo de 2024). en uno más viejo, los roles de color no se resuelven.
 - `color-scheme` se puede poner por contenedor, así que en una misma página puede haber una parte en claro y otra en oscuro. la lámina lo usa.
-- los alfileres no cambian con el tema. son de color, no de texto.
+- cada superficie tiene su hilo (`--e-detalle-*`), que sí cambia con el tema y se usa como texto: tiene que pasar AA sobre su superficie.
 - excepción conocida: `.e-pildora[aria-current]` usa `--tono-delineador` directo. se mantiene así como vino del sitio. el test lo chequea igual.

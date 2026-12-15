@@ -1,6 +1,6 @@
 # estambre
 
-el design system de [fl0ra.com.ar](https://fl0ra.com.ar): css vanilla, una flor en svg y un solo web component. estética cosida: papel cuadriculado, tarjetas con costura punteada y alfiler, bloques pastel y una paleta sacada de una muñeca de principios de los 2000.
+el design system de [fl0ra.com.ar](https://fl0ra.com.ar): css vanilla, una flor de píxeles en svg y un solo web component. estética de quilt y punto cruz: papel liso, líneas suaves, superficies pastel con su hilo de color, títulos en literata y motivos de quilt.
 
 - todo funciona sin javascript. el único js es `<estambre-tema>`, y es mejora progresiva.
 - sin frameworks, sin preprocesadores y sin dependencias. el navegador lee el css tal cual.
@@ -28,7 +28,7 @@ sin bundler, con un `<link>` al archivo:
 <link rel="stylesheet" href="/node_modules/@florlafuente/estambre/index.css">
 ```
 
-los componentes van dentro de un contenedor `.e-papel`, que pone el fondo cuadriculado, la tinta y los estilos de enlaces, foco y selección:
+los componentes van dentro de un contenedor `.e-papel`, que pone el fondo, la tinta y los estilos de enlaces, foco y selección:
 
 ```html
 <body class="e-papel">…</body>
@@ -39,7 +39,8 @@ los componentes van dentro de un contenedor `.e-papel`, que pone el fondo cuadri
 | `@florlafuente/estambre` | tokens y componentes |
 | `@florlafuente/estambre/tokens.css` | solo los tokens, para armar componentes propios |
 | `@florlafuente/estambre/tema.js` | el switcher `<estambre-tema>` |
-| `@florlafuente/estambre/flor.svg` | la flor suelta |
+| `@florlafuente/estambre/flor.svg` | la flor de píxeles suelta (también `flor-punto-cruz.svg`) |
+| `@florlafuente/estambre/motivos/*.svg` | los motivos de quilt en color: `estrella`, `triangulos`, `hexagonos` |
 
 ### fuentes
 
@@ -55,7 +56,11 @@ npm install @fontsource/ibm-plex-mono @fontsource/literata
 @import '@fontsource/ibm-plex-mono/latin-600.css';
 @import '@fontsource/literata/latin-400.css';
 @import '@fontsource/literata/latin-400-italic.css';
+@import '@fontsource/literata/latin-500.css';
+@import '@fontsource/literata/latin-500-italic.css';
 ```
+
+literata 500 es para display, títulos, tarjetas y citas.
 
 ### tema
 
@@ -76,7 +81,7 @@ para que no parpadee al cargar, aplicá el tema guardado en el `<head>`, antes d
 </script>
 ```
 
-el botón lleva la clase `e-tema` y se ve como un enlace.
+el botón lleva la clase `e-tema`: un botón recto con borde.
 
 ## tokens
 
@@ -92,32 +97,28 @@ los detalles están en [docs/adr/0002](docs/adr/0002-tokens-en-tres-capas.md).
 
 | rol | para qué | claro | oscuro |
 | --- | --- | --- | --- |
-| `--e-fondo` | fondo de página | platino | noche-violeta |
-| `--e-papel-linea` | líneas del cuadriculado | papel | papel-noche |
-| `--e-superficie` | fondo de tarjetas y píldoras | blanco | delineador |
+| `--e-fondo` | fondo de página | platino | delineador |
 | `--e-tinta` | texto | delineador | platino |
-| `--e-tinta-suave` | texto secundario, meta | gris-tinta | gris-noche |
-| `--e-linea` | bordes, costuras, sombra | = tinta | = tinta |
-| `--e-acento` | enlaces y foco | fucsia | mecha-rosa |
-| `--e-visitado` | enlaces visitados | jean | esténcil-lila |
-| `--e-display` | **solo texto grande** (display, título) | lila-display | esténcil-lila |
+| `--e-tinta-suave` | texto secundario, meta | humo | humo-noche |
+| `--e-linea` | bordes. suaves: decoran, no separan solos | cardo | cardo-noche |
+| `--e-acento` | enlaces, foco, fechas | frambuesa | chicle |
+| `--e-visitado` | enlaces visitados | uva | lavanda |
 | `--e-resaltador` | **siempre fondo, nunca texto** | mecha-rosa | mecha-rosa |
 | `--e-sobre-resaltador` | texto sobre el resaltador | delineador | delineador |
-| `--e-etiqueta-tinta` | texto de etiquetas | jean | flor-celeste |
-| `--e-bloque-lima` · `-lila` · `-rosa` · `-celeste` | fondos pálidos | pálidos | noches |
-| `--e-alfiler-rosa` · `-lima` · `-lila` · `-celeste` | alfileres; no cambian con el tema | | |
+| `--e-superficie-rosa` · `-lila` · `-lima` · `-celeste` | fondos pálidos | pálidos | noches |
+| `--e-detalle-rosa` · `-lila` · `-lima` · `-celeste` | el hilo de cada superficie: motivos, filetes, texto de etiquetas | rosa = acento, lila = visitado, oliva, pizarra | brote, cielo |
 
 ### el resto de los roles
 
 | grupo | roles |
 | --- | --- |
-| tipografía | `--e-fuente`, `--e-fuente-lectura`, `--e-texto-meta` (13px), `--e-texto` (15px), `--e-texto-lectura` (18px), `--e-texto-titulo`, `--e-texto-display` |
+| tipografía | `--e-fuente`, `--e-fuente-lectura`, `--e-texto-meta` (12px), `--e-texto` (15px), `--e-texto-lectura` (20px), `--e-texto-titulo` (hasta 39px), `--e-texto-display` (hasta 88px) |
 | espacio | `--e-espacio-1` a `--e-espacio-5` (8, 16, 24, 40, 72px) |
-| forma | `--e-radio-chico`, `--e-radio`, `--e-radio-bloque`, `--e-radio-grande`, `--e-borde`, `--e-costura`, `--e-sombra` |
+| forma | `--e-borde` (1px de línea). sin radios ni sombras |
 
 ### contraste
 
-`npm test` corre [`scripts/contraste.mjs`](scripts/contraste.mjs), que chequea en claro y en oscuro cada texto contra cada fondo donde puede aparecer. el texto común tiene que llegar a 4,5:1 y `--e-display` a 3:1, porque es texto grande.
+`npm test` corre [`scripts/contraste.mjs`](scripts/contraste.mjs), que chequea en claro y en oscuro cada texto contra cada fondo donde puede aparecer. todo texto tiene que llegar a 4,5:1, también cada hilo sobre su superficie. las líneas no entran: son suaves a propósito y nunca son lo único que separa algo.
 
 ## componentes
 
@@ -125,38 +126,40 @@ los detalles están en [docs/adr/0002](docs/adr/0002-tokens-en-tres-capas.md).
 
 ```html
 <body class="e-papel">
-  <p class="e-display">estambre</p>          <!-- nombre gigante, lila -->
+  <p class="e-display">estambre</p>          <!-- nombre grande, literata -->
   <h1 class="e-titulo">un título</h1>
-  <p class="e-meta">3 de diciembre</p>
+  <p class="e-meta">3 de diciembre</p>       <!-- mayúsculas con aire -->
   <p>algo <mark class="e-resaltado">resaltado</mark></p>
   <div class="e-lectura">texto largo en literata…</div>
   <blockquote class="e-cita">una cita</blockquote>
 </body>
 ```
 
+### colores
+
+`.e-tarjeta`, `.e-bloque` y `.e-etiqueta` toman una superficie y su hilo. por defecto la tarjeta es rosa, el bloque lima y la etiqueta lila; las tres aceptan `--rosa`, `--lila`, `--lima` y `--celeste`. el par queda en `--e-sup` y `--e-det` para lo que vaya adentro.
+
 ### `.e-flor`
 
-la flor toma el color del texto (`currentColor` con `mask`). es decorativa: si significa algo, sumá un texto accesible. para rotarla, usá `--e-flor-giro`.
+la flor de píxeles toma el color del texto (`currentColor` con `mask`). es decorativa: si significa algo, sumá un texto accesible. `--punto-cruz` la dibuja bordada.
 
 ```html
 <span class="e-flor e-flor--chica"></span>
 <span class="e-flor"></span>
-<span class="e-flor e-flor--grande" style="--e-flor-giro: 20deg"></span>
+<span class="e-flor e-flor--grande e-flor--punto-cruz"></span>
 ```
 
 ### `.e-tarjeta`
 
-tarjeta con borde, alfiler y sombra sólida, con una esquina recta y apenas torcida (las pares para el otro lado). el alfiler es rosa por defecto; también hay `--lima`, `--lila` y `--celeste`. `__costura` queda como el relleno de adentro.
+superficie con un motivo de quilt en el color del hilo y el título en literata. el motivo lo pone el css.
 
 ```html
-<a class="e-tarjeta e-tarjeta--lima" href="/proyecto">
-  <span class="e-tarjeta__costura">un proyecto</span>
-</a>
+<a class="e-tarjeta e-tarjeta--lima" href="/proyecto">un proyecto</a>
 ```
 
 ### `.e-bloque`
 
-superficie pálida con borde y sombra corta. es lima por defecto; también hay `--lila`, `--rosa` y `--celeste`.
+superficie con un filete a la izquierda; los enlaces de adentro van en el color del hilo.
 
 ```html
 <section class="e-bloque e-bloque--rosa">…</section>
@@ -164,15 +167,13 @@ superficie pálida con borde y sombra corta. es lima por defecto; también hay `
 
 ### `.e-etiqueta`
 
-píldora con borde. es lila por defecto; también hay `--rosa`, `--lima` y `--celeste`.
-
 ```html
 <span class="e-etiqueta e-etiqueta--celeste">en curso</span>
 ```
 
 ### `.e-pildora`
 
-la píldora actual se marca con `aria-current`.
+la píldora actual se marca con `aria-current`: va sobre el resaltador.
 
 ```html
 <nav>
@@ -183,41 +184,44 @@ la píldora actual se marca con `aria-current`.
 
 ### `.e-tarjeta-imagen`
 
-foto de fondo con un rótulo encima. sin foto, se ve el fondo lila.
+la foto enmarcada y el rótulo abajo. sin foto, queda el marco lila.
 
 ```html
 <a class="e-tarjeta-imagen" href="/objeto">
   <img src="objeto.jpg" alt="">
-  <span class="e-tarjeta-imagen__rotulo">un objeto</span>
+  <span class="e-tarjeta-imagen__rotulo">un objeto<span class="e-meta">de tela rosa</span></span>
 </a>
-```
-
-### `.e-bitacora`
-
-lista de fecha y texto, separados por costuras.
-
-```html
-<ul class="e-bitacora">
-  <li><span class="e-meta">2026-12-03</span> — algo que pasó</li>
-</ul>
 ```
 
 ### `.e-nota`
 
-nota con cinta washi, torcida. es lo único ruidoso de la página: una por página.
+nota con cinta washi de píxeles. es lo único ruidoso de la página: una por página.
 
 ```html
 <aside class="e-nota">ahora: tejiendo un sweater multicolor.</aside>
 ```
 
-### `.e-ficha`
+### `.e-bitacora` y `.e-ficha`
 
-lista de definición en dos columnas.
+cajas con su nombre arriba, que sale del `aria-label`, y el dato en acento.
 
 ```html
-<dl class="e-ficha">
+<ul class="e-bitacora" aria-label="bitácora">
+  <li><time class="e-bitacora__fecha">2026-12-03</time>algo que pasó</li>
+</ul>
+
+<dl class="e-ficha" aria-label="ficha">
   <dt>tipografía</dt><dd>ibm plex mono</dd>
 </dl>
+```
+
+### punto cruz
+
+un filete y un marco de puntos cruz. van en el color del hilo si están dentro de una pieza con color, y si no en el acento.
+
+```html
+<hr class="e-punto-cruz">
+<div class="e-marco-bordado e-tarjeta--lila">algo enmarcado</div>
 ```
 
 ### `<estambre-tema>`

@@ -23,7 +23,11 @@
     ".": "./index.css",
     "./tokens.css": "./src/tokens.css",
     "./tema.js": "./src/tema.js",
-    "./flor.svg": "./src/flor.svg"
+    "./flor.svg": "./src/flor.svg",
+    "./flor-punto-cruz.svg": "./src/flor-punto-cruz.svg",
+    "./punto.svg": "./src/punto.svg",
+    "./motivo.svg": "./src/motivo.svg",
+    "./motivos/*": "./src/motivos/*"
   },
   "sideEffects": [
     "*.css",
