@@ -1,5 +1,17 @@
 # changelog
 
+## 0.5.0
+
+### Minor Changes
+
+- 4093ee4: piezas que vienen de flor-site: `.e-quilt` (bloques tradicionales de un color: ohio star, flying geese y churn dash, también en `motivos/`), `.e-rotulo`, `.e-retrato` (foto enmarcada sin enlace), `.e-externo` (la flecha ↗ por css) y `.e-noche` (una sección siempre oscura con los mismos roles).
+
+### Patch Changes
+
+- 2119c85: `.e-etiqueta` y `.e-pildora` fijan su fuente (plex mono): dentro de una `.e-tarjeta` heredaban literata.
+  
+  `.e-resaltado` empieza un poco más abajo y se repite entero en cada línea: en títulos de varias líneas ya no tapa las bajadas (j, p, y) de la línea de arriba.
+
 ## 0.4.0
 
 ### Minor Changes
