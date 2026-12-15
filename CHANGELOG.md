@@ -1,5 +1,11 @@
 # changelog
 
+## 0.5.1
+
+### Patch Changes
+
+- 1d81b0b: `.e-noche` vuelve a verse oscura: los roles se declaran también donde cambia el tema, porque `light-dark()` se resolvía en `:root`. de paso, `data-tema` ahora funciona en cualquier elemento, no solo en `<html>`.
+
 ## 0.5.0
 
 ### Minor Changes
