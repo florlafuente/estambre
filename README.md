@@ -34,6 +34,17 @@ los componentes van dentro de un contenedor `.e-papel`, que pone el fondo, la ti
 <body class="e-papel">…</body>
 ```
 
+### el color de un enlace
+
+para cambiar el color de un enlace no le pongas `color:`: cambiá `--e-enlace` (y, si querés otro para los visitados, `--e-enlace-visitado`). así el hover, tinta sobre el resaltador, le gana siempre, en cualquier tema y también visitado.
+
+```css
+.mi-barra a { --e-enlace: var(--e-tinta); }      /* visitado también en tinta */
+.firma { --e-motivo: var(--e-acento); }          /* la flor en acento; en hover vuelve a la tinta */
+```
+
+`--e-motivo` hace lo mismo para la flor y los bloques de quilt: les da un color propio sin pisar el del texto, y dentro de un enlace en hover vuelven al color del texto para no perderse sobre el resaltador.
+
 | import | qué trae |
 | --- | --- |
 | `@florlafuente/estambre` | tokens y componentes |

@@ -10,9 +10,12 @@
   font: var(--e-texto) / 1.6 var(--e-fuente);
 }
 
-.e-papel a { color: var(--e-acento); text-underline-offset: 3px; }
-.e-papel a:visited { color: var(--e-visitado); }
+/* el color de un enlace se cambia con --e-enlace (y --e-enlace-visitado), no con color:
+   así el hover le gana siempre, en cualquier tema y también visitado */
+.e-papel a { color: var(--e-enlace, var(--e-acento)); text-underline-offset: 3px; }
+.e-papel a:visited { color: var(--e-enlace-visitado, var(--e-enlace, var(--e-visitado))); }
 .e-papel a:hover { background: var(--e-resaltador); color: var(--e-sobre-resaltador); }
+.e-papel a:hover :is(.e-flor, .e-quilt) { --e-motivo: currentColor; }
 .e-papel :focus-visible { outline: 2px solid var(--e-acento); outline-offset: 3px; }
 .e-papel ::selection { background: var(--e-resaltador); color: var(--e-sobre-resaltador); }
 
@@ -51,13 +54,14 @@
   margin: 0;
 }
 
-/* ── la flor: la marca de estambre, de píxeles. Toma el color del texto. ── */
+/* ── la flor: la marca de estambre, de píxeles. Toma el color del texto, o --e-motivo si está
+   (dentro de un enlace en hover vuelve al del texto, para no perderse sobre el resaltador) ── */
 .e-flor {
   display: inline-block;
   width: 1em;
   height: 1em;
   vertical-align: -0.12em;
-  background-color: currentColor;
+  background-color: var(--e-motivo, currentColor);
   mask: url('./flor.svg') center / contain no-repeat;
 }
 .e-flor--chica { width: 0.75em; height: 0.75em; }
@@ -70,7 +74,7 @@
   width: 1em;
   height: 1em;
   vertical-align: -0.12em;
-  background-color: currentColor;
+  background-color: var(--e-motivo, currentColor);
   mask: url('./motivos/ohio.svg') center / contain no-repeat;
 }
 .e-quilt--gansos { mask-image: url('./motivos/gansos.svg'); }
@@ -136,8 +140,7 @@ a.e-tarjeta:hover { background: var(--e-sup); color: var(--e-tinta); border-colo
   font-size: var(--e-texto-meta);
   line-height: 20px;
 }
-.e-papel .e-bloque a { color: var(--e-det); font-weight: 600; }
-.e-papel .e-bloque a:hover { color: var(--e-sobre-resaltador); }
+.e-papel .e-bloque a { --e-enlace: var(--e-det); --e-enlace-visitado: var(--e-det); font-weight: 600; }
 
 /* ── etiqueta y píldora ── */
 .e-etiqueta {

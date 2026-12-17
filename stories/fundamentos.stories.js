@@ -9,6 +9,10 @@ export const Lectura = { name: 'lectura',
 export const Enlaces = { name: 'enlaces',
   render: () => `<p>texto con <a href="#">un enlace</a>, <a href="#" class="e-externo">uno externo</a> y algo <mark class="e-resaltado">resaltado</mark>.</p>`,
 };
+export const EnlaceConColor = { name: 'enlace con color propio',
+  render: () => `<p><a href="#" style="--e-enlace: var(--e-tinta)">un enlace en tinta</a> · <a href="#" style="--e-enlace: var(--e-tinta); --e-motivo: var(--e-acento); font-weight: 600"><span class="e-flor"></span> una firma con su flor</a></p>
+<p class="e-meta">con <code>--e-enlace</code> y <code>--e-motivo</code>: en hover pasan a tinta sobre el resaltador, también visitados.</p>`,
+};
 export const Cita = { name: 'cita', render: () => `<blockquote class="e-cita">una cita, cosida a mano.</blockquote>` };
 export const Rotulo = {
   name: 'rótulo',
