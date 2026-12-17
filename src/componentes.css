@@ -19,15 +19,15 @@
 .e-papel :focus-visible { outline: 2px solid var(--e-acento); outline-offset: 3px; }
 .e-papel ::selection { background: var(--e-resaltador); color: var(--e-sobre-resaltador); }
 
-/* ── tipografía: literata para lo grande, plex mono para el resto ── */
+/* ── tipografía: plex mono para todo, títulos incluidos; literata solo para leer (.e-lectura, .e-cita) ── */
 .e-display,
 .e-titulo {
-  font-family: var(--e-fuente-lectura);
-  font-weight: 500;
+  font-family: var(--e-fuente);
+  font-weight: 600;
   color: var(--e-tinta);
 }
-.e-display { font-size: var(--e-texto-display); line-height: 1.2; letter-spacing: -0.06em; }
-.e-titulo { font-size: var(--e-texto-titulo); line-height: 1.28; letter-spacing: -0.04em; }
+.e-display { font-size: var(--e-texto-display); line-height: 1.15; letter-spacing: -0.04em; }
+.e-titulo { font-size: var(--e-texto-titulo); line-height: 1.25; letter-spacing: -0.02em; }
 .e-meta {
   font-size: var(--e-texto-meta);
   line-height: 20px;
@@ -109,7 +109,7 @@
 .e-tarjeta--lima, .e-bloque--lima, .e-etiqueta--lima { --e-sup: var(--e-superficie-lima); --e-det: var(--e-detalle-lima); }
 .e-tarjeta--celeste, .e-bloque--celeste, .e-etiqueta--celeste { --e-sup: var(--e-superficie-celeste); --e-det: var(--e-detalle-celeste); }
 
-/* ── tarjeta: superficie, motivo de quilt en el color del hilo y título en literata ── */
+/* ── tarjeta: superficie, motivo de quilt en el color del hilo y título en mono ── */
 .e-tarjeta {
   display: flex;
   flex-direction: column;
@@ -118,7 +118,7 @@
   background: var(--e-sup);
   border: var(--e-borde);
   color: var(--e-tinta);
-  font: 500 18px / 1.45 var(--e-fuente-lectura);
+  font: 600 16px / 1.45 var(--e-fuente);
   text-decoration: none;
 }
 .e-tarjeta::before {
@@ -188,7 +188,7 @@ a.e-pildora, a.e-pildora:visited { color: var(--e-tinta); }
 }
 .e-tarjeta-imagen img { object-fit: cover; }
 .e-tarjeta-imagen:not(:has(img))::before { content: ''; }
-.e-tarjeta-imagen__rotulo { padding: 0 0 3px 4px; font: 500 20px / 1.4 var(--e-fuente-lectura); }
+.e-tarjeta-imagen__rotulo { padding: 0 0 3px 4px; font: 600 16px / 1.4 var(--e-fuente); }
 .e-tarjeta-imagen__rotulo .e-meta { display: block; text-transform: none; letter-spacing: 0; font-weight: 400; font-family: var(--e-fuente); }
 a.e-tarjeta-imagen, a.e-tarjeta-imagen:visited, a.e-tarjeta-imagen:hover { background: var(--e-superficie-lila); color: var(--e-tinta); }
 a.e-tarjeta-imagen:hover { border-color: var(--e-detalle-lila); }
