@@ -366,7 +366,7 @@ a.e-tarjeta-imagen:hover { border-color: var(--e-detalle-lila); }
   position: relative;
   display: grid;
   place-items: center;
-  padding: 6% 15%;
+  padding: var(--e-parche-relleno, 14px 40px); /* fijo: un % se calcularía sobre el ancho del padre, no del parche */
   box-sizing: border-box;
   text-align: center;
   color: var(--e-tinta);
