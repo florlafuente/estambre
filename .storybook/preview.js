@@ -1,5 +1,6 @@
 import '../index.css';
 import '../src/tema.js';
+import './docs.css';
 
 // el tema se elige desde la barra: escribe data-tema en <html>, igual que <estambre-tema>
 export default {
@@ -29,5 +30,8 @@ export default {
       return story();
     },
   ],
-  parameters: { layout: 'padded', backgrounds: { disable: true } },
+  parameters: {
+    layout: 'padded',
+    backgrounds: { disable: true },
+  },
 };

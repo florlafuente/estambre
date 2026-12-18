@@ -1,0 +1,2 @@
+/* en las páginas de docs el lienzo es blanco: que cada ejemplo tenga el papel del tema elegido */
+.docs-story { background: var(--e-fondo); color: var(--e-tinta); }

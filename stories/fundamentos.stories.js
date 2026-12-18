@@ -1,4 +1,6 @@
-export default { title: 'fundamentos/tipografía' };
+import { docs } from './readme.js';
+
+export default { title: 'fundamentos/tipografía', parameters: docs('base y tipografía') };
 
 export const Display = { name: 'display', render: () => `<p class="e-display">estambre <span class="e-flor" style="color: var(--e-acento)"></span></p>` };
 export const Titulo = { name: 'título', render: () => `<h3 class="e-titulo">un título</h3>` };
