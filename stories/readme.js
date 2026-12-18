@@ -6,8 +6,8 @@ const REPO = 'https://github.com/florlafuente/estambre/blob/main/';
 // los enlaces relativos del README apuntan a github
 const enlaces = (md) => md.replace(/\]\((?!https?:|#)([^)]+)\)/g, `](${REPO}$1)`).replace(/\]\(#/g, `](${REPO}README.md#`);
 
-// todo lo que va antes de la sección "componentes", sin el título
-export const introduccion = enlaces(readme.split('\n## componentes')[0].replace(/^# .*\n/, ''));
+// todo lo que va antes de "tokens", sin el título: los tokens tienen su página
+export const introduccion = enlaces(readme.split('\n## tokens\n')[0].replace(/^# .*\n/, ''));
 
 // el texto de una sección "### …", sin su encabezado
 export function seccion(titulo) {
@@ -17,4 +17,8 @@ export function seccion(titulo) {
   return enlaces(parte.slice(parte.indexOf('\n') + 1).trim());
 }
 
-export const docs = (titulo) => ({ docs: { description: { component: seccion(titulo) } } });
+const conTexto = (texto) => ({ docs: { description: { component: texto } } });
+export const docs = (titulo) => conTexto(seccion(titulo));
+
+// la sección "tokens" entera, con sus subsecciones
+export const docsTokens = conTexto(enlaces(readme.split('\n## tokens\n')[1].split('\n## ')[0].trim()));

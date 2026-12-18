@@ -1,6 +1,6 @@
 # estambre
 
-el design system de [fl0ra.com.ar](https://fl0ra.com.ar): css vanilla, una flor de píxeles en svg y un solo web component. estética de quilt y punto cruz: papel liso, líneas suaves, superficies pastel con su hilo de color, títulos en literata y motivos de quilt.
+el design system de [fl0ra.com.ar](https://fl0ra.com.ar): css vanilla, una flor de píxeles en svg y un solo web component. estética de quilt y punto cruz: papel liso, líneas suaves, superficies pastel con su hilo de color, títulos en plex mono y motivos de quilt.
 
 - todo funciona sin javascript. el único js es `<estambre-tema>`, y es mejora progresiva.
 - sin frameworks, sin preprocesadores y sin dependencias. el navegador lee el css tal cual.

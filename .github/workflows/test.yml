@@ -10,6 +10,19 @@ jobs:
           node-version: lts/*
       - run: npm test
 
+  storybook:
+    # que compile, y que axe no encuentre problemas en ninguna story
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build-storybook
+      - run: npm run test:stories
+
   changeset:
     # si el PR toca src/ o index.css y no trae un changeset, falla
     if: github.head_ref != 'changeset-release/main'

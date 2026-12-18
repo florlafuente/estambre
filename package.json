@@ -36,14 +36,21 @@
   "scripts": {
     "test": "node scripts/contraste.mjs",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build -o storybook"
+    "build-storybook": "storybook build -o storybook",
+    "test:stories": "vitest run"
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/literata": "^5.3.1",
     "@storybook/addon-a11y": "^11.0.7",
     "@storybook/addon-docs": "^11.0.7",
+    "@storybook/addon-vitest": "^11.0.7",
     "@storybook/html-vite": "^11.0.7",
+    "@vitest/browser-playwright": "^5.1.2",
+    "playwright": "^1.66.1",
     "storybook": "^11.0.7",
-    "vite": "^8.4.4"
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
   }
 }

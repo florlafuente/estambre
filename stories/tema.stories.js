@@ -1,4 +1,7 @@
+import { docs } from './readme.js';
+
 export default {
+  parameters: docs('tema'),
   title: 'web components/estambre-tema',
   args: { textoClaro: 'modo claro', textoOscuro: 'modo oscuro' },
   render: ({ textoClaro, textoOscuro }) =>
