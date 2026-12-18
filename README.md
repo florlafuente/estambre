@@ -71,7 +71,7 @@ npm install @fontsource/ibm-plex-mono @fontsource/literata
 @import '@fontsource/literata/latin-500-italic.css';
 ```
 
-literata 500 es para display, títulos, tarjetas y citas.
+los títulos, el display y las tarjetas van en plex mono 600. literata queda para leer: `.e-lectura` (400) y `.e-cita` (500 itálica).
 
 ### tema
 
@@ -123,7 +123,7 @@ los detalles están en [docs/adr/0002](docs/adr/0002-tokens-en-tres-capas.md).
 
 | grupo | roles |
 | --- | --- |
-| tipografía | `--e-fuente`, `--e-fuente-lectura`, `--e-texto-meta` (12px), `--e-texto` (15px), `--e-texto-lectura` (20px), `--e-texto-titulo` (hasta 39px), `--e-texto-display` (hasta 88px) |
+| tipografía | `--e-fuente`, `--e-fuente-lectura`, `--e-texto-meta` (12px), `--e-texto` (15px), `--e-texto-lectura` (20px), `--e-texto-titulo` (hasta 30px), `--e-texto-display` (hasta 60px) |
 | espacio | `--e-espacio-1` a `--e-espacio-5` (8, 16, 24, 40, 72px) |
 | forma | `--e-borde` (1px de línea). sin radios ni sombras |
 
@@ -137,7 +137,7 @@ los detalles están en [docs/adr/0002](docs/adr/0002-tokens-en-tres-capas.md).
 
 ```html
 <body class="e-papel">
-  <p class="e-display">estambre</p>          <!-- nombre grande, literata -->
+  <p class="e-display">estambre</p>          <!-- nombre grande, plex mono -->
   <h1 class="e-titulo">un título</h1>
   <p class="e-meta">3 de diciembre</p>       <!-- mayúsculas con aire -->
   <p>algo <mark class="e-resaltado">resaltado</mark></p>
@@ -162,7 +162,7 @@ la flor de píxeles toma el color del texto (`currentColor` con `mask`). es deco
 
 ### `.e-tarjeta`
 
-superficie con un motivo de quilt en el color del hilo y el título en literata. el motivo lo pone el css.
+superficie con un motivo de quilt en el color del hilo y el título en plex mono. el motivo lo pone el css.
 
 ```html
 <a class="e-tarjeta e-tarjeta--lima" href="/proyecto">un proyecto</a>

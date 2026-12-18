@@ -55,8 +55,8 @@
   --e-texto-meta: 12px;
   --e-texto: 15px;
   --e-texto-lectura: 20px;
-  --e-texto-titulo: clamp(30px, 6vw, 39px);
-  --e-texto-display: clamp(44px, 10vw, 88px);
+  --e-texto-titulo: clamp(24px, 5vw, 30px);
+  --e-texto-display: clamp(34px, 8vw, 60px);
 
   /* forma */
   --e-espacio-1: 8px;
