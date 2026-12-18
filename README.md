@@ -126,6 +126,8 @@ los detalles están en [docs/adr/0002](docs/adr/0002-tokens-en-tres-capas.md).
 | tipografía | `--e-fuente`, `--e-fuente-lectura`, `--e-texto-meta` (12px), `--e-texto` (15px), `--e-texto-lectura` (20px), `--e-texto-titulo` (hasta 30px), `--e-texto-display` (hasta 60px) |
 | espacio | `--e-espacio-1` a `--e-espacio-5` (8, 16, 24, 40, 72px) |
 | forma | `--e-borde` (1px de línea). sin radios ni sombras |
+| objetos | `--e-objeto-madera`, `--e-objeto-madera-oscura`, `--e-objeto-papel`, `--e-objeto-tela`, `--e-objeto-tinta`, `--e-objeto-hilo`, `--e-objeto-metal`: los colores de las cosas de la mesa (bastidor, polaroid, etiqueta de quilt, aguja). no cambian con el tema |
+| movimiento | `--e-rapido` (150ms), `--e-medio` (200ms), `--e-lento` (400ms), `--e-curva`, `--e-curva-entrada`. todo el movimiento de estambre se apaga con `prefers-reduced-motion` |
 
 ### contraste
 
@@ -277,6 +279,68 @@ un filete y un marco de puntos cruz. van en el color del hilo si están dentro d
 ```html
 <hr class="e-punto-cruz">
 <div class="e-marco-bordado e-tarjeta--lila">algo enmarcado</div>
+```
+
+## piezas de bordado y quilting
+
+objetos apoyados en vez de cajas. los objetos (bastidor, polaroid, etiqueta de quilt) tienen colores propios y no cambian con el tema: son cosas.
+
+### `.e-bastidor`
+
+el aro de madera con la tela aida; lo que va adentro se centra. `.e-bastidor--chico` para aros chicos. adentro puede ir un `.e-bordado`: un svg de cruces, cada `path` con `style="--i: n"` (su orden), que se borda solo al entrar.
+
+```html
+<div class="e-bastidor" style="width: 420px">
+  <svg class="e-bordado" role="img" aria-label="fl0ra, bordado en punto cruz">…</svg>
+</div>
+```
+
+### `.e-polaroid`
+
+una foto con epígrafe, torcida `--e-giro` (4° por defecto). se endereza al pasar el mouse.
+
+```html
+<figure class="e-polaroid"><img src="…" alt="…"><figcaption>el epígrafe</figcaption></figure>
+```
+
+### `.e-parche`
+
+un parche bordado con borde de punto satén en el hilo de su tono: `--ovalo`, `--circulo` o `--hexagono`, y `--lila`, `--lima` o `--celeste` (rosa por defecto). el ancho lo pone quien lo usa; el alto sale de la forma.
+
+```html
+<article class="e-parche e-parche--circulo e-parche--lila" style="width: 220px">…</article>
+```
+
+### `.e-etiqueta-quilt`
+
+la etiqueta que se cose en el revés de un quilt: papel de tela, costura punteada y `--e-giro` opcional.
+
+### `.e-hilo`
+
+una lista cosida: un hilo punteado y un nudo por entrada. sirve para bitácoras.
+
+```html
+<ol class="e-hilo"><li><time>2026-11-25</time>refactor de este sitio.</li></ol>
+```
+
+### `.e-madeja`
+
+un enlace como madeja de hilo de bordar: la banda con el nombre y las puntas retorcidas. `--lila`, `--lima`, `--celeste` o `--acento`; con `aria-current` se subraya ondulado.
+
+### `.e-lentejuela` y `.e-alfiler`
+
+decoración (con `aria-hidden`): una lentejuela tornasolada de tamaño `--e-t`, y un alfiler para prender una pieza, con la cabeza en `--e-c`. `.e-lentejuela--brillo`, para unas pocas: al pasar el mouse se agranda, la cruza un reflejo y aparecen dos chispas (con movimiento reducido, el brillo sin movimiento).
+
+### `.e-bloque-quilt`
+
+un bloque de quilt como geometría: `--ohio`, `--churn-dash` o `--gansos`. las telas las pone quien lo usa: `--tela-fondo`, `--tela-a` y `--tela-b` aceptan un color o una imagen, y `--tela-tam` es el tamaño de la imagen. sin telas, usa las superficies y los hilos, y sigue el tema. estambre no trae imágenes de tela: son contenido de cada sitio.
+
+```html
+<div class="e-bloque-quilt e-bloque-quilt--ohio" style="width: 240px"></div>
+```
+
+```css
+.muro .e-bloque-quilt { --tela-fondo: url(/telas/crudo.webp); --tela-a: url(/telas/guinga.webp); --tela-b: url(/telas/calico.webp); --tela-tam: 140px; }
 ```
 
 ### `<estambre-tema>`
