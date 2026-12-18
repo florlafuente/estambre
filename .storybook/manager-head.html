@@ -1,0 +1,8 @@
+<style>
+  @font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url(./fuentes/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "IBM Plex Mono"; font-weight: 600 700; font-display: swap; src: url(./fuentes/ibm-plex-mono-latin-600-normal.woff2) format("woff2"); }
+  /* en oscuro el acento es claro: el texto blanco del ítem elegido no se leería */
+  @media (prefers-color-scheme: dark) {
+    .sidebar-item[data-selected="true"], .sidebar-item[data-selected="true"] :is(a, button, svg) { color: #241b33 !important; }
+  }
+</style>
