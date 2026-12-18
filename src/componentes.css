@@ -291,3 +291,275 @@ a.e-tarjeta-imagen:hover { border-color: var(--e-detalle-lila); }
   cursor: pointer;
 }
 .e-tema:hover { background: var(--e-resaltador); color: var(--e-sobre-resaltador); }
+
+/* ══ piezas de bordado y quilting (ADR 0005 de fl0ra.com.ar): objetos apoyados en vez de cajas ══
+   Los objetos (bastidor, polaroid, etiqueta de quilt) tienen colores propios, fijos en los dos temas.
+   Todo el movimiento vive dentro de prefers-reduced-motion: no-preference. */
+
+/* los objetos no cambian con el tema: adentro, los roles de texto quedan siempre en claro */
+.e-bastidor, .e-polaroid, .e-etiqueta-quilt {
+  --e-tinta: var(--tono-delineador);
+  --e-tinta-suave: var(--tono-humo);
+  --e-acento: var(--tono-frambuesa);
+  --e-linea: var(--tono-cardo);
+  --e-fondo: var(--tono-aida);
+  --e-enlace: var(--tono-frambuesa);
+  --e-visitado: var(--tono-uva);
+}
+
+/* ── bastidor: el aro de madera con la tela aida; lo que va adentro se centra ── */
+.e-bastidor {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-sizing: border-box;
+  border: 14px solid var(--e-objeto-madera);
+  outline: 3px solid var(--e-objeto-madera-oscura);
+  outline-offset: -17px;
+  background-color: var(--e-objeto-tela);
+  background-image:
+    repeating-linear-gradient(0deg, rgb(36 27 51 / .07) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(90deg, rgb(36 27 51 / .07) 0 1px, transparent 1px 6px);
+  color: var(--e-objeto-tinta);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-espacio-2);
+  text-align: center;
+}
+/* el tornillo de arriba */
+.e-bastidor::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  left: calc(50% - 15px);
+  width: 30px;
+  height: 20px;
+  border-radius: 3px;
+  background: var(--e-objeto-madera-oscura);
+}
+.e-bastidor--chico { border-width: 10px; outline-width: 2px; outline-offset: -12px; }
+.e-bastidor--chico::before { top: -22px; left: calc(50% - 11px); width: 22px; height: 14px; }
+
+/* ── bordado: un svg de cruces (paths con style="--i: n"); se borda solo, cruz por cruz ── */
+.e-bordado { fill: none; stroke: var(--e-objeto-hilo); stroke-width: 2.6; stroke-linecap: round; }
+.e-bordado path { stroke-dasharray: 2; stroke-dashoffset: 0; }
+
+/* ── polaroid: foto con epígrafe y un giro (--e-giro) ── */
+.e-polaroid {
+  position: relative;
+  margin: 0;
+  padding: 14px 14px 58px;
+  background: var(--e-objeto-papel);
+  border: var(--e-borde);
+  color: var(--e-objeto-tinta);
+  rotate: var(--e-giro, 4deg);
+}
+.e-polaroid img { display: block; width: 100%; height: auto; object-fit: cover; }
+.e-polaroid__epigrafe, .e-polaroid figcaption { position: absolute; left: 16px; right: 16px; bottom: 13px; font: 400 12px / 18px var(--e-fuente); }
+
+/* ── parche bordado: óvalo, círculo o hexágono, con borde de punto satén en el hilo de su tono ── */
+.e-parche {
+  --e-sup: var(--e-superficie-rosa);
+  --e-det: var(--e-detalle-rosa);
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 6% 15%;
+  box-sizing: border-box;
+  text-align: center;
+  color: var(--e-tinta);
+  background: var(--e-sup);
+  border: 8px solid var(--e-det);
+  border-radius: 50%;
+  outline: 1.4px dashed var(--e-fondo);
+  outline-offset: -14px;
+}
+.e-parche--ovalo { aspect-ratio: 3 / 2; }
+.e-parche--circulo { aspect-ratio: 1; }
+/* el hexágono no puede llevar borde: lo dibujan dos capas recortadas */
+.e-parche--hexagono {
+  aspect-ratio: 272 / 236;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: var(--e-det);
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+.e-parche--hexagono::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  z-index: 0;
+  background: var(--e-sup);
+  clip-path: inherit;
+}
+.e-parche--hexagono > * { position: relative; }
+.e-parche--lila { --e-sup: var(--e-superficie-lila); --e-det: var(--e-detalle-lila); }
+.e-parche--lima { --e-sup: var(--e-superficie-lima); --e-det: var(--e-detalle-lima); }
+.e-parche--celeste { --e-sup: var(--e-superficie-celeste); --e-det: var(--e-detalle-celeste); }
+.e-papel .e-parche a { --e-enlace: var(--e-det); --e-enlace-visitado: var(--e-det); font-weight: 600; }
+
+/* ── etiqueta de quilt: la que se cose en el revés, con quién, cuándo y con qué ── */
+.e-etiqueta-quilt {
+  position: relative;
+  padding: 34px 40px;
+  background: var(--e-objeto-tela);
+  color: var(--e-objeto-tinta);
+  border: var(--e-borde);
+  outline: 1.5px dashed var(--e-objeto-hilo);
+  outline-offset: -14px;
+  rotate: var(--e-giro, 0deg);
+}
+
+/* ── hilo: una lista con un hilo punteado y un nudo por entrada (una bitácora cosida) ── */
+.e-hilo { position: relative; margin: 0; padding: 0; list-style: none; }
+.e-hilo::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 6px;
+  bottom: 6px;
+  border-left: 2.5px dashed var(--e-acento);
+}
+.e-hilo > li { position: relative; padding: 0 0 26px 44px; }
+.e-hilo > li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--e-acento);
+  box-shadow: inset 0 0 0 4px var(--e-fondo), 0 0 0 1px var(--e-acento);
+}
+.e-hilo time, .e-hilo__fecha { display: block; font: 600 var(--e-texto-meta) / 18px var(--e-fuente); color: var(--e-acento); }
+
+/* ── madeja: un enlace con la banda de papel y las puntas de hilo retorcido ── */
+.e-papel .e-madeja {
+  --e-enlace: var(--e-tinta);
+  --e-hebra: var(--e-detalle-rosa);
+  position: relative;
+  display: inline-block;
+  padding: 4px 26px;
+  line-height: 20px;
+  text-decoration: none;
+  background-color: var(--e-fondo);
+  border: var(--e-borde);
+}
+.e-madeja::before, .e-madeja::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 20px;
+  border-radius: 9px;
+  background: repeating-linear-gradient(-55deg, var(--e-hebra) 0 3px, color-mix(in srgb, var(--e-hebra) 65%, var(--e-fondo)) 3px 5px);
+}
+.e-madeja::before { left: -13px; }
+.e-madeja::after { right: -13px; }
+.e-madeja--lila { --e-hebra: var(--e-detalle-lila); }
+.e-madeja--lima { --e-hebra: var(--e-detalle-lima); }
+.e-madeja--celeste { --e-hebra: var(--e-detalle-celeste); }
+.e-papel .e-madeja--acento { --e-hebra: var(--e-acento); --e-enlace: var(--e-acento); font-weight: 600; }
+.e-madeja[aria-current] { text-decoration: underline wavy; text-underline-offset: 4px; }
+
+/* ── lentejuela: un brillo tornasolado, decoración (aria-hidden); --e-t es el tamaño ── */
+@property --e-giro-lentejuela { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.e-lentejuela {
+  display: inline-block;
+  width: var(--e-t, 14px);
+  height: var(--e-t, 14px);
+  border-radius: 50%;
+  pointer-events: none;
+  mask: radial-gradient(circle, transparent 0 16%, #000 17%);
+  background: conic-gradient(from var(--e-giro-lentejuela), #f8b4c8, #d5baff, #bcd6f7, #d3e59c, #fbe0e9, #ffacd0, #f8b4c8);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--e-tinta) 25%, transparent);
+}
+
+/* lentejuela con brillo: para unas pocas. Al pasar el mouse se agranda, gana brillo,
+   un reflejo blanco la cruza y aparecen dos chispas. Las demás siguen siendo decoración quieta. */
+.e-lentejuela--brillo {
+  --e-reflejo: 150%;
+  pointer-events: auto;
+  transition: scale var(--e-medio) var(--e-curva), filter var(--e-medio) var(--e-curva);
+}
+.e-lentejuela--brillo:hover {
+  scale: 1.3;
+  filter: brightness(1.12) saturate(1.3);
+  background:
+    radial-gradient(circle at 32% 30%, #fff 0 7%, transparent 9%),
+    radial-gradient(circle at 68% 66%, rgb(255 255 255 / .9) 0 4%, transparent 6%),
+    linear-gradient(115deg, transparent 30%, rgb(255 255 255 / .85) 48%, transparent 66%) var(--e-reflejo) 0 / 250% 100% no-repeat,
+    conic-gradient(from var(--e-giro-lentejuela), #f8b4c8, #d5baff, #bcd6f7, #d3e59c, #fbe0e9, #ffacd0, #f8b4c8);
+}
+@property --e-reflejo { syntax: '<percentage>'; inherits: false; initial-value: 150%; }
+@keyframes e-destello { from { --e-reflejo: 150%; } to { --e-reflejo: -50%; } }
+
+/* ── alfiler: para prender una pieza; --e-c es el color de la cabeza ── */
+.e-alfiler {
+  position: absolute;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff 0 18%, var(--e-c, var(--e-objeto-hilo)) 22%);
+}
+.e-alfiler::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 12px;
+  width: 1.5px;
+  height: 22px;
+  background: var(--e-objeto-metal);
+  rotate: 18deg;
+  transform-origin: top;
+}
+
+/* ── bloque de quilt con telas: el bloque es geometría; las telas las pone quien lo usa.
+   --tela-fondo, --tela-a y --tela-b aceptan un color o una imagen (url(…));
+   --tela-tam es el tamaño de la imagen. Sin telas, usa las superficies y los hilos. ── */
+.e-bloque-quilt {
+  --tela-fondo: var(--e-superficie-lila);
+  --tela-a: var(--e-detalle-rosa);
+  --tela-b: var(--e-superficie-celeste);
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--tela-fondo);
+  background-size: var(--tela-tam, auto);
+}
+.e-bloque-quilt::before, .e-bloque-quilt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-size: var(--tela-tam, auto);
+  mask: center / 100% 100% no-repeat;
+}
+.e-bloque-quilt::before { background: var(--tela-a); background-size: var(--tela-tam, auto); }
+.e-bloque-quilt::after { background: var(--tela-b); background-size: var(--tela-tam, auto); }
+.e-bloque-quilt--ohio::before { mask-image: url('./motivos/bloque-ohio-a.svg'); }
+.e-bloque-quilt--ohio::after { mask-image: url('./motivos/bloque-ohio-b.svg'); }
+.e-bloque-quilt--churn-dash::before { mask-image: url('./motivos/bloque-churn-dash-a.svg'); }
+.e-bloque-quilt--churn-dash::after { mask-image: url('./motivos/bloque-churn-dash-b.svg'); }
+.e-bloque-quilt--gansos::before { mask-image: url('./motivos/bloque-gansos-a.svg'); }
+.e-bloque-quilt--gansos::after { mask-image: url('./motivos/bloque-gansos-b.svg'); }
+/* sin máscara no hay bloque: si el navegador no las soporta, queda la tela de fondo sola */
+@supports not (mask-image: url('x.svg')) { .e-bloque-quilt::before, .e-bloque-quilt::after { display: none; } }
+
+/* ── movimiento ── */
+@keyframes e-bordar { from { stroke-dashoffset: 2; } to { stroke-dashoffset: 0; } }
+@keyframes e-girar-lentejuela { to { --e-giro-lentejuela: 360deg; } }
+.e-madeja, .e-parche, .e-polaroid { transition: translate var(--e-rapido) var(--e-curva), rotate var(--e-medio) var(--e-curva), scale var(--e-medio) var(--e-curva); }
+.e-madeja::before, .e-madeja::after { transition: background-position var(--e-lento) var(--e-curva); }
+@media (prefers-reduced-motion: no-preference) {
+  .e-bordado path { animation: e-bordar .22s var(--e-curva-entrada) both; animation-delay: calc(.5s + var(--i, 0) * 28ms); }
+  .e-madeja:hover { translate: 0 -2px; }
+  .e-madeja:hover::before, .e-madeja:hover::after { background-position: 0 10px; }
+  .e-parche:hover { scale: 1.04; }
+  .e-polaroid:hover { rotate: 0deg; scale: 1.02; }
+  .e-lentejuela { animation: e-girar-lentejuela 5s linear infinite; }
+  .e-lentejuela--brillo:hover { animation: e-girar-lentejuela 1.2s linear infinite, e-destello .9s var(--e-curva) infinite; }
+}

@@ -24,6 +24,11 @@
   /* detalles: el hilo de cada superficie, claro / oscuro */
   --tono-oliva: #526239;          --tono-brote: #d3e59c;
   --tono-pizarra: #375377;        --tono-cielo: #bed8fb;
+
+  /* objetos: cosas de la mesa de trabajo, con su color propio en los dos temas */
+  --tono-madera: #d8b48a;         --tono-madera-oscura: #b38a5e;
+  --tono-papel-foto: #fffdf7;     --tono-aida: #fffaf0;
+  --tono-metal: #8d8798;
 }
 
 /* ── 2. roles: light-dark(claro, oscuro); el tema lo decide color-scheme ──
@@ -57,6 +62,22 @@
   --e-texto-lectura: 20px;
   --e-texto-titulo: clamp(24px, 5vw, 30px);
   --e-texto-display: clamp(34px, 8vw, 60px);
+
+  /* objetos (bastidor, polaroid, etiqueta de quilt, aguja): no cambian con el tema, son cosas */
+  --e-objeto-madera: var(--tono-madera);
+  --e-objeto-madera-oscura: var(--tono-madera-oscura);
+  --e-objeto-papel: var(--tono-papel-foto);
+  --e-objeto-tela: var(--tono-aida);
+  --e-objeto-tinta: var(--tono-delineador);
+  --e-objeto-hilo: var(--tono-frambuesa);
+  --e-objeto-metal: var(--tono-metal);
+
+  /* movimiento: respuestas cortas y un ambiente lento; todo se apaga con prefers-reduced-motion */
+  --e-rapido: 150ms;
+  --e-medio: 200ms;
+  --e-lento: 400ms;
+  --e-curva: cubic-bezier(.2, 0, 0, 1);
+  --e-curva-entrada: cubic-bezier(0, 0, .2, 1);
 
   /* forma */
   --e-espacio-1: 8px;
