@@ -305,7 +305,7 @@ una foto con epígrafe, torcida `--e-giro` (4° por defecto). se endereza al pas
 
 ### `.e-parche`
 
-un parche bordado con borde de punto satén en el hilo de su tono: `--ovalo`, `--circulo` o `--hexagono`, y `--lila`, `--lima` o `--celeste` (rosa por defecto). el ancho lo pone quien lo usa; el alto sale de la forma.
+un parche bordado con borde de punto satén en el hilo de su tono: `--ovalo`, `--circulo` o `--hexagono`, y `--lila`, `--lima` o `--celeste` (rosa por defecto). el ancho lo pone quien lo usa; el alto sale de la forma. `--e-parche-relleno` cambia el relleno (14px 40px por defecto).
 
 ```html
 <article class="e-parche e-parche--circulo e-parche--lila" style="width: 220px">…</article>
