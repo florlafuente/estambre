@@ -29,6 +29,8 @@
   --tono-madera: #d8b48a;         --tono-madera-oscura: #b38a5e;
   --tono-papel-foto: #fffdf7;     --tono-aida: #fffaf0;
   --tono-metal: #8d8798;
+  --tono-hilo-rosa: #f3a8c3;      --tono-hilo-lila: #ceb8f0;
+  --tono-hilo-lima: #c7d98f;      --tono-hilo-celeste: #aecbf0;
 }
 
 /* ── 2. roles: light-dark(claro, oscuro); el tema lo decide color-scheme ──
@@ -70,7 +72,12 @@
   --e-objeto-tela: var(--tono-aida);
   --e-objeto-tinta: var(--tono-delineador);
   --e-objeto-hilo: var(--tono-frambuesa);
+  --e-objeto-hilo-rosa: var(--tono-hilo-rosa);
+  --e-objeto-hilo-lila: var(--tono-hilo-lila);
+  --e-objeto-hilo-lima: var(--tono-hilo-lima);
+  --e-objeto-hilo-celeste: var(--tono-hilo-celeste);
   --e-objeto-metal: var(--tono-metal);
+  --e-madeja-banda: light-dark(var(--tono-aida), var(--tono-delineador));   /* la banda de papel sí sigue al tema */
 
   /* movimiento: respuestas cortas y un ambiente lento; todo se apaga con prefers-reduced-motion */
   --e-rapido: 150ms;
