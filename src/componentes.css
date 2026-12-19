@@ -440,13 +440,13 @@ a.e-tarjeta-imagen:hover { border-color: var(--e-detalle-lila); }
 /* ── madeja: un enlace con la banda de papel y las puntas de hilo retorcido ── */
 .e-papel .e-madeja {
   --e-enlace: var(--e-tinta);
-  --e-hebra: var(--e-detalle-rosa);
+  --e-hebra: var(--e-objeto-hilo-rosa);
   position: relative;
   display: inline-block;
   padding: 4px 26px;
   line-height: 20px;
   text-decoration: none;
-  background-color: var(--e-fondo);
+  background-color: var(--e-madeja-banda);
   border: var(--e-borde);
 }
 .e-madeja::before, .e-madeja::after {
@@ -456,14 +456,14 @@ a.e-tarjeta-imagen:hover { border-color: var(--e-detalle-lila); }
   bottom: -6px;
   width: 20px;
   border-radius: 9px;
-  background: repeating-linear-gradient(-55deg, var(--e-hebra) 0 3px, color-mix(in srgb, var(--e-hebra) 65%, var(--e-fondo)) 3px 5px);
+  background: repeating-linear-gradient(-55deg, var(--e-hebra) 0 3px, color-mix(in srgb, var(--e-hebra) 70%, var(--e-objeto-tela)) 3px 5px);
 }
 .e-madeja::before { left: -13px; }
 .e-madeja::after { right: -13px; }
-.e-madeja--lila { --e-hebra: var(--e-detalle-lila); }
-.e-madeja--lima { --e-hebra: var(--e-detalle-lima); }
-.e-madeja--celeste { --e-hebra: var(--e-detalle-celeste); }
-.e-papel .e-madeja--acento { --e-hebra: var(--e-acento); --e-enlace: var(--e-acento); font-weight: 600; }
+.e-papel .e-madeja--lila { --e-hebra: var(--e-objeto-hilo-lila); }
+.e-papel .e-madeja--lima { --e-hebra: var(--e-objeto-hilo-lima); }
+.e-papel .e-madeja--celeste { --e-hebra: var(--e-objeto-hilo-celeste); }
+.e-papel .e-madeja--acento { --e-hebra: var(--e-objeto-hilo); }
 .e-madeja[aria-current] { text-decoration: underline wavy; text-underline-offset: 4px; }
 
 /* ── lentejuela: un brillo tornasolado, decoración (aria-hidden); --e-t es el tamaño ── */
