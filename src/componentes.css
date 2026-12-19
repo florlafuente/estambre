@@ -460,9 +460,9 @@ a.e-tarjeta-imagen:hover { border-color: var(--e-detalle-lila); }
 }
 .e-madeja::before { left: -13px; }
 .e-madeja::after { right: -13px; }
-.e-madeja--lila { --e-hebra: var(--e-detalle-lila); }
-.e-madeja--lima { --e-hebra: var(--e-detalle-lima); }
-.e-madeja--celeste { --e-hebra: var(--e-detalle-celeste); }
+.e-papel .e-madeja--lila { --e-hebra: var(--e-detalle-lila); }
+.e-papel .e-madeja--lima { --e-hebra: var(--e-detalle-lima); }
+.e-papel .e-madeja--celeste { --e-hebra: var(--e-detalle-celeste); }
 .e-papel .e-madeja--acento { --e-hebra: var(--e-acento); --e-enlace: var(--e-acento); font-weight: 600; }
 .e-madeja[aria-current] { text-decoration: underline wavy; text-underline-offset: 4px; }
 
